@@ -1,0 +1,15 @@
+name: "Sample react ci pipeline/workflow"
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    build-and-test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Setup nodejs"
+              uses: actions/setup-node@v7
+              with:
+                node-version: '24'
