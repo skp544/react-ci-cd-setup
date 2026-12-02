@@ -38,7 +38,7 @@ function App() {
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
           <h2>Documentation</h2>
-          <p>Your questions, answered yes</p>
+          <p>Your questions, answered yes is good</p>
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
