@@ -22,5 +22,5 @@ jobs:
             - name: "install dependencies"
               run: npm install
 
-            - name: "checking current dir"
-              run: pwd
+            - name: "list directories"
+              run: ls 
