@@ -13,3 +13,6 @@ jobs:
               uses: actions/setup-node@v7
               with:
                 node-version: '24'
+
+            - name: "check node version"
+              run: node --version
