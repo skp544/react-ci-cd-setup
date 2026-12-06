@@ -1,7 +1,9 @@
 pipeline {
-    agent any {
-        stages  {
-            stage ("hello world") {
+    agent any 
+
+    stages {
+        stage("hello world") {
+            steps {
                 echo "hello world"
             }
         }
