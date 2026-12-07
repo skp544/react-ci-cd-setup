@@ -15,7 +15,7 @@ pipeline {
 
         stage("checkout using scm") {
             steps {
-                checkout scm
+                checkout scm // manually checkout the code
             }
         }
 
@@ -39,6 +39,21 @@ pipeline {
                     '''
                 
             }
+       }
+
+       stage("test") {
+        agent {
+            docker {
+                image 'node:24-alpine'
+                reuseNode true // reuse the node for the next stages
+            }
+
+            steps {
+                sh '''
+                    npm test
+                '''
+            }
+        }
        }
     }
 }
