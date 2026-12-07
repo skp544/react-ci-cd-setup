@@ -5,6 +5,11 @@ pipeline {
         MY_VAR = "my value"
         NODE_ENV = "test"
 
+        HOME = "${WORKSPACE}"
+        NPM_CONFIG_CACHE = "${WORKSPACE}/.npm"
+        NPM_CONFIG_PREFIX = "${WORKSPACE}/.npm-global"
+        PATH+NPM = "${WORKSPACE}/.npm-global/bin"
+
         VERCEL_TOKEN = credentials("VERCEL_TOKEN")
     }
 
