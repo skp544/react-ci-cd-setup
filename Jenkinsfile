@@ -1,11 +1,21 @@
 pipeline {
     agent any 
 
+    options {
+        skipDefaultCheckout(true) // stop the default checkout
+    }
+
     stages {
 
         stage("cleanup code") {
             steps {
                 cleanWs()
+            }
+        }
+
+        stage("checkout using scm") {
+            steps {
+                checkout scm
             }
         }
 
