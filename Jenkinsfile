@@ -79,6 +79,10 @@ pipeline {
             steps {
                 sh '''
                     npm i -g vercel
+
+                    export PATH="$(npm config get prefix)/bin:$PATH"
+
+                    vercel --version
                     
                     echo $MY_VAR
 
