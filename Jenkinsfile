@@ -8,7 +8,7 @@ pipeline {
         HOME = "${WORKSPACE}"
         NPM_CONFIG_CACHE = "${WORKSPACE}/.npm"
         NPM_CONFIG_PREFIX = "${WORKSPACE}/.npm-global"
-        PATH+NPM = "${WORKSPACE}/.npm-global/bin"
+        PATH = "${env.WORKSPACE}/.npm-global/bin:${env.PATH}"
 
         VERCEL_TOKEN = credentials("VERCEL_TOKEN")
     }
