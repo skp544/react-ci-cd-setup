@@ -2,6 +2,13 @@ pipeline {
     agent any 
 
     stages {
+
+        stage("cleanup code") {
+            steps {
+                cleanWs()
+            }
+        }
+
        stage ("build") {
             agent {
                 docker {
@@ -11,7 +18,6 @@ pipeline {
             }
 
             steps {
-                    cleanWs()
 
                     sh '''
                         ls -a
