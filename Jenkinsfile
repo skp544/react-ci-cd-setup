@@ -11,12 +11,7 @@ pipeline {
             }
 
             steps {
-
-                step {
                     cleanWs()
-                }
-
-                step {
 
                     sh '''
                         ls -a
@@ -26,7 +21,7 @@ pipeline {
                         npm run build
                         ls -l 
                     '''
-                }
+                
             }
        }
     }
