@@ -55,5 +55,23 @@ pipeline {
                 '''
             }
         }
+
+        stage("deploy") {
+            agent {
+                docker {
+                    image 'node:24-alpine'
+                    reuseNode true // reuse the node for the next stages
+                }
+            }
+
+            steps {
+                sh '''
+                    npm i -g vercel
+
+                    
+                
+                '''
+            }
+        }
     }
 }
