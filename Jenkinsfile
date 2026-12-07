@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         MY_VAR = "my value"
-        NODE_ENV = "production"
+        NODE_ENV = "test"
 
         VERCEL_TOKEN = credentials("VERCEL_TOKEN")
     }
@@ -78,7 +78,6 @@ pipeline {
                     echo $MY_VAR
 
                     vercel --prod --token=$VERCEL_TOKEN --confirm --name=vercel-ci-cd-project
-                
                 '''
             }
         }
