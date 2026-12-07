@@ -41,11 +41,12 @@ pipeline {
             }
        }
 
-       stage("test") {
-        agent {
-            docker {
-                image 'node:24-alpine'
-                reuseNode true // reuse the node for the next stages
+        stage("test") {
+            agent {
+                docker {
+                    image 'node:24-alpine'
+                    reuseNode true // reuse the node for the next stages
+                }
             }
 
             steps {
@@ -54,6 +55,5 @@ pipeline {
                 '''
             }
         }
-       }
     }
 }
