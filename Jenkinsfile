@@ -2,10 +2,24 @@ pipeline {
     agent any 
 
     stages {
-        stage("hello world") {
-            steps {
-                echo "hello world"
+       stage ("build") {
+            agent {
+                docker {
+                    image 'node:24-alpine'
+                    reuseNode true // reuse the node for the next stages
+                }
             }
-        }
+
+            steps {
+                sh '''
+                    ls -a
+                    node --version
+                    npm --version
+                    npm install
+                    npm run build
+                    ls -l 
+                '''
+            }
+       }
     }
 }
