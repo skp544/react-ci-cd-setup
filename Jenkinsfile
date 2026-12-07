@@ -11,14 +11,22 @@ pipeline {
             }
 
             steps {
-                sh '''
-                    ls -a
-                    node --version
-                    npm --version
-                    npm ci --cache "$WORKSPACE/.npm"
-                    npm run build
-                    ls -l 
-                '''
+
+                step("clean up workspace") {
+                    cleanWs()
+                }
+
+                step("build project") {
+
+                    sh '''
+                        ls -a
+                        node --version
+                        npm --version
+                        npm ci --cache "$WORKSPACE/.npm"
+                        npm run build
+                        ls -l 
+                    '''
+                }
             }
        }
     }
