@@ -15,7 +15,7 @@ pipeline {
                     ls -a
                     node --version
                     npm --version
-                    npm install
+                    npm ci --cache "$WORKSPACE/.npm"
                     npm run build
                     ls -l 
                 '''
