@@ -1,6 +1,10 @@
 pipeline {
     agent any 
 
+    environment {
+        MY_VAR = "my value"
+    }
+
     options {
         skipDefaultCheckout(true) // stop the default checkout
     }
@@ -67,8 +71,8 @@ pipeline {
             steps {
                 sh '''
                     npm i -g vercel
-
                     
+                    echo $MY_VAR
                 
                 '''
             }
