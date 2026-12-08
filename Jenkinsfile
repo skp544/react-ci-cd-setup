@@ -1,101 +1,33 @@
 pipeline {
-    agent any 
-
-    environment {
-        MY_VAR = "my value"
-        NODE_ENV = "test"
-
-        HOME = "${env.WORKSPACE}/.home"
-        NPM_CONFIG_CACHE = "${env.WORKSPACE}/.npm"
-        NPM_CONFIG_PREFIX = "${env.WORKSPACE}/.npm-global"
-
-        VERCEL_TOKEN = credentials("VERCEL_TOKEN")
-    }
-
-    options {
-        skipDefaultCheckout(true) // stop the default checkout
-    }
+    agent any
 
     stages {
-
-        stage("cleanup code") {
+        stage("hello world") {
             steps {
-                cleanWs()
+                echo "hello world"
             }
         }
 
-        stage("checkout using scm") {
+        stage ("take approval") {
             steps {
-                checkout scm // manually checkout the code
+                timeout(time: 5, unit: 'MINUTES') {
+                    input message: "Do u want to proceed?" , ok: "Proceed"
+                }
             }
         }
 
-        stage("take approval") {
-            steps {
-                timeout(time: 1, unit: 'MINUTES') {
-                     // some block
-                    input message: 'Do you want to proceed?' , ok : "Proceed" 
-                }
-                
-            }
-        }
-
-       stage ("build") {
-            agent {
-                docker {
-                    image 'node:24-alpine'
-                    reuseNode true // reuse the node for the next stages
-                }
-            }
-
-            steps {
-
-                    sh '''
-                        ls -a
-                        node --version
-                        npm --version
-                        npm ci --cache "$WORKSPACE/.npm"
-                        npm run build
-                        ls -l 
-                    '''
-                
-            }
-       }
-
-        stage("test") {
-            agent {
-                docker {
-                    image 'node:24-alpine'
-                    reuseNode true // reuse the node for the next stages
-                }
-            }
-
+        stage ("build") {
             steps {
                 sh '''
-                    npm test
+                    npm run build
                 '''
             }
         }
 
-        stage("deploy") {
-            agent {
-                docker {
-                    image 'node:24-alpine'
-                    reuseNode true // reuse the node for the next stages
-                }
-            }
-
+        stage ("test") {
             steps {
                 sh '''
-                    npm i -g vercel
-
-                    export PATH="$(npm config get prefix)/bin:$PATH"
-
-                    vercel --version
-                    
-                    echo $MY_VAR
-
-                    vercel --prod --token=$VERCEL_TOKEN --confirm --name=vercel-ci-cd-project
+                    npm run test
                 '''
             }
         }
